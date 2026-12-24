@@ -2,13 +2,11 @@
 
 [English](README.md) | **简体中文**
 
-Windows 原生迅雷残片抢救工具。无需 Python、SSH、VNT，无任何额外运行时依赖——单个静态 `.exe` 文件。
-
 ## 构建（任意平台均可交叉编译到 Windows）
 
     go build -trimpath -ldflags="-s -w" -o thunder-rescue.exe .
 
-需要 Go >= 1.23（模块使用 modernc.org/sqlite，纯 Go 实现，已编译进二进制——exe 无 DLL/运行时依赖）。
+需要 Go >= 1.23。
 
 ## 在运行迅雷的 Windows 机器上使用
 
@@ -20,7 +18,7 @@ Windows 原生迅雷残片抢救工具。无需 Python、SSH、VNT，无任何�
 
 ## 功能
 
-踢除 0 字节任务并补种、残片整理（SHA-1/MD5 验证拼片）、待 recheck 冲刷——语义与 Python 管线一致，去掉 VNT tracker/webseed/SSH/pywinauto。导入走 .torrent 文件关联的 ShellExecute + Win32 点击迅雷「新建任务」对话框。
+踢除 0 字节任务并补种、残片整理（SHA-1/MD5 验证拼片）、待 recheck 冲刷。导入走 .torrent 文件关联的 ShellExecute + Win32 点击迅雷「新建任务」对话框。
 
 直接写任务数据库导入已于 2026-12-24 实测：迅雷接受行数据但不会自动开始此类任务，故正式支持的导入方式为 `ui` 模式。
 

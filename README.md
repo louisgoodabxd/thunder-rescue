@@ -2,15 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Windows-native Thunder fragment rescue tool. No Python, no SSH, no VNT,
-no extra runtime dependencies — one static `.exe`.
-
 ## Build (any platform, cross-compiles to Windows)
 
     go build -trimpath -ldflags="-s -w" -o thunder-rescue.exe .
 
-Requires Go >= 1.23 (module uses modernc.org/sqlite, pure Go; it is
-compiled in — the exe has no DLL/runtime deps).
+Requires Go >= 1.23.
 
 ## Run on the Windows Thunder machine
 
@@ -25,8 +21,7 @@ compiled in — the exe has no DLL/runtime deps).
 ## Features
 
 0b kick + replace, fragment organize (SHA-1/MD5-verified splicing),
-pending-recheck flush — same semantics as the Python pipeline, minus
-VNT tracker/webseed/SSH/pywinauto. Import uses ShellExecute on the
+pending-recheck flush. Import uses ShellExecute on the
 .torrent association + Win32 clicks on Thunder's "新建任务" dialog.
 
 DB-direct task insertion was tested on 2026-12-24: Thunder accepts the
