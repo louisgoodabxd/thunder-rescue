@@ -105,6 +105,11 @@ func cmdSync(cfg *Config, st *State, apply bool) error {
 	if err != nil {
 		return err
 	}
+	if apply {
+		if _, err := logNewSuccesses(cfg, st, tasks); err != nil {
+			fmt.Println("success log err:", err)
+		}
+	}
 	fmt.Printf("SYNC apply=%v files=%d bytes=%d xltd_src=%d notfound=%d touched=%d\n",
 		apply, stats.SyncedFiles, stats.SyncedBytes, stats.SysFiles, stats.NotFound, len(stats.Touched))
 	if apply {

@@ -302,3 +302,40 @@ func TestQBitLoginFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestSuccessLog(t *testing.T) {
+	dir := t.TempDir()
+	dbPath := makeFixtureDB(t, dir)
+	db, _ := sql.Open("sqlite", dbPath)
+	compMs := time.Now().Add(-10 * time.Minute).UnixMilli()
+	if _, err := db.Exec(`UPDATE TaskBase SET CompletionTime=? WHERE TaskId=1`, compMs); err != nil {
+		t.Fatal(err)
+	}
+	db.Close()
+	cfg := defaultConfig()
+	cfg.StateFile = filepath.Join(dir, "state.json")
+	tasks, err := Snapshot(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := loadState(cfg.StateFile)
+	n, err := logNewSuccesses(cfg, st, tasks)
+	if err != nil || n != 1 {
+		t.Fatalf("first log n=%d err=%v", n, err)
+	}
+	// idempotent second call
+	n2, err := logNewSuccesses(cfg, st, tasks)
+	if err != nil || n2 != 0 {
+		t.Fatalf("second log n=%d err=%v", n2, err)
+	}
+	data, err := os.ReadFile(successLogPath(cfg))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := len(strings.Split(strings.TrimSpace(string(data)), "\n")); got != 1 {
+		t.Fatalf("lines=%d content=%s", got, data)
+	}
+	if !strings.Contains(string(data), `"hash":"00112233445566778899aabbccddeeff00112233"`) {
+		t.Fatalf("entry missing hash: %s", data)
+	}
+}

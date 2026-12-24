@@ -20,12 +20,13 @@ type State struct {
 	CheckedDone    map[string]map[string]any `json:"checked_done"`    // key -> info (win_notfound skip etc.)
 	PendingRecheck map[string]*PendingInfo   `json:"pending_recheck"` // infohash -> info
 	LastRecheckTs  map[string]int64          `json:"last_recheck_ts"`
-	DeadList       map[string]map[string]any `json:"dead_list"` // patrol-kicked hashes
+	DeadList       map[string]map[string]any `json:"dead_list"`      // patrol-kicked hashes
+	SuccessLogged  map[string]int64          `json:"success_logged"` // completion-logged hashes -> logged ts
 }
 
 func loadState(path string) *State {
 	s := &State{path: path, Synced: map[string]int64{}, CheckedDone: map[string]map[string]any{},
-		PendingRecheck: map[string]*PendingInfo{}, LastRecheckTs: map[string]int64{}, DeadList: map[string]map[string]any{}}
+		PendingRecheck: map[string]*PendingInfo{}, LastRecheckTs: map[string]int64{}, DeadList: map[string]map[string]any{}, SuccessLogged: map[string]int64{}}
 	data, err := os.ReadFile(path)
 	if err == nil {
 		_ = json.Unmarshal(data, s)
@@ -44,6 +45,9 @@ func loadState(path string) *State {
 	}
 	if s.DeadList == nil {
 		s.DeadList = map[string]map[string]any{}
+	}
+	if s.SuccessLogged == nil {
+		s.SuccessLogged = map[string]int64{}
 	}
 	return s
 }

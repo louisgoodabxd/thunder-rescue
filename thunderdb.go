@@ -27,6 +27,7 @@ type ThunderTask struct {
 	BtRecvFiles      int
 	BtFiles          int
 	StartMode        int
+	CompletionTimeMs int64
 }
 
 func (t *ThunderTask) CreationTime() time.Time {
@@ -79,7 +80,8 @@ func Snapshot(dbPath string) ([]ThunderTask, error) {
 		       COALESCE(t.TotalReceiveSize,0), COALESCE(t.ResourceSize,0), LOWER(HEX(b.InfoId)), COALESCE(t.SavePath,''), COALESCE(t.StartMode,0),
 		       COALESCE((SELECT SUM(f.ReceivedSize) FROM BtFile f WHERE f.BtTaskId=t.TaskId),0),
 		       COALESCE((SELECT COUNT(*) FROM BtFile f WHERE f.BtTaskId=t.TaskId AND f.ReceivedSize>0),0),
-		       COALESCE((SELECT COUNT(*) FROM BtFile f WHERE f.BtTaskId=t.TaskId),0)
+		       COALESCE((SELECT COUNT(*) FROM BtFile f WHERE f.BtTaskId=t.TaskId),0),
+		       COALESCE(t.CompletionTime,0)
 		FROM TaskBase t JOIN BtTask b ON b.TaskId=t.TaskId WHERE t.Type=2`)
 	if err != nil {
 		return nil, err
@@ -91,7 +93,7 @@ func Snapshot(dbPath string) ([]ThunderTask, error) {
 		var info sql.NullString
 		if err := rows.Scan(&t.TaskID, &t.Name, &t.CategoryID, &t.Status, &t.CreationTimeMs,
 			&t.StatusChangeTime, &t.TotalReceive, &t.ResourceSize, &info, &t.SavePath, &t.StartMode,
-			&t.BtRecvSum, &t.BtRecvFiles, &t.BtFiles); err != nil {
+			&t.BtRecvSum, &t.BtRecvFiles, &t.BtFiles, &t.CompletionTimeMs); err != nil {
 			return nil, err
 		}
 		t.InfoHash = info.String

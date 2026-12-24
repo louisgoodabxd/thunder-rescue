@@ -21,7 +21,7 @@ Requires Go >= 1.23.
 ## Features
 
 0b kick + replace, fragment organize (SHA-1/MD5-verified splicing),
-pending-recheck flush. Import uses ShellExecute on the
+pending-recheck flush, and a rescue-success log (`thunder_rescue_success.jsonl`: one entry per Thunder completion). Import uses ShellExecute on the
 .torrent association + Win32 clicks on Thunder's "新建任务" dialog.
 
 DB-direct task insertion was tested on 2026-12-24: Thunder accepts the
