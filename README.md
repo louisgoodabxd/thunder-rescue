@@ -1,5 +1,7 @@
 # thunder-rescue (Go single binary)
 
+**English** | [简体中文](README.zh-CN.md)
+
 Windows-native Thunder fragment rescue tool. No Python, no SSH, no VNT,
 no extra runtime dependencies — one static `.exe`.
 
